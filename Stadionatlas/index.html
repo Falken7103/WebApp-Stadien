@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stadionatlas Deutschland</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Stadionatlas Deutschland</h1>
+  <p>Fußballstadien mit mehr als 5.000 Plätzen</p>
+</header>
+<main class="layout">
+  <section class="mapcol">
+    <div id="map" aria-label="Karte der Stadien"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <aside class="side">
+    <div class="stats" id="stats"></div>
+    <div class="controls">
+      <div class="full"><label for="q">Suche</label><input type="search" id="q" placeholder="Stadion, Stadt oder Verein"></div>
+      <div><label for="state">Bundesland</label><select id="state"></select></div>
+      <div><label for="sort">Sortierung</label>
+        <select id="sort"><option value="cap">Kapazität, absteigend</option><option value="name">Stadion A–Z</option><option value="city">Stadt A–Z</option></select></div>
+      <div class="full"><label for="min">Mindestkapazität: <span id="minv"></span></label>
+        <input type="range" id="min" min="5000" max="60000" step="1000" value="5000"></div>
+      <div class="full"><label>Größenklasse</label><div class="chips" id="chips"></div></div>
+      <div class="full"><button type="button" class="btn" id="export">Auswahl als CSV exportieren</button></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <ul class="list" id="list"></ul>
+  </aside>
+</main>
+<footer>Daten: Wikipedia, fussballdaten.de, Vereinsangaben. Kartenhintergrund: © OpenStreetMap-Mitwirkende. Die Liste unter 10.000 Plätzen ist eine Auswahl.</footer>
+<script src="vendor/leaflet.js"></script>
+<script src="data/stadien.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
